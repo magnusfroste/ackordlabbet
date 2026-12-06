@@ -1,0 +1,132 @@
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;}
+body{
+  background:var(--papper);color:var(--text);
+  font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  display:flex;flex-direction:column;
+  touch-action:manipulation;overscroll-behavior:none;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- HUD ---------- */
+.hud{padding:8px 14px 2px;flex:0 0 auto;}
+.hud-rad{display:flex;align-items:center;gap:10px;padding-left:92px;}
+.hud-niva{font-weight:700;font-size:18px;color:var(--mork);}
+.hud-upg{font-size:17px;opacity:.8;}
+.hud-stjarnor{margin-left:auto;font-size:19px;font-weight:700;color:#a97c12;}
+.hud-knapp{
+  min-width:48px;min-height:48px;border-radius:14px;border:2px solid #cbbfa4;
+  background:var(--kort);font-size:20px;line-height:1;cursor:pointer;
+}
+.hud-knapp:focus-visible,.play:focus-visible,.knapp:focus-visible,.tangent:focus-visible{
+  outline:3px solid var(--accent);outline-offset:3px;
+}
+
+/* ---------- spelplan ---------- */
+main{
+  flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
+  gap:clamp(4px,1vh,12px);padding:2px 16px 10px;
+}
+.fragrad{
+  margin:0 auto;max-width:calc(100% - 176px);text-align:center;
+  font-size:clamp(17px,2.2vh,24px);font-weight:700;color:#6b6355;
+}
+.ackordrad{display:flex;align-items:baseline;justify-content:center;gap:10px;}
+.ackord{
+  font-size:clamp(40px,7vh,72px);font-weight:700;line-height:1;color:var(--mork);
+  letter-spacing:1px;
+}
+.ackordtyp{font-size:clamp(15px,1.9vh,20px);color:#6b6355;}
+
+/* ---------- klaviaturet ---------- */
+.klaviatur{
+  position:relative;flex:1 1 auto;min-height:0;width:100%;max-width:900px;
+  margin:0 auto;display:flex;border-radius:14px;overflow:hidden;
+  border:3px solid #6b4423;background:#fff;box-shadow:0 4px 0 #d9cfb8;
+}
+.tangent{
+  position:relative;border:0;padding:0;cursor:pointer;font-family:inherit;
+  touch-action:manipulation;
+}
+.tangent.vit{
+  flex:1 1 0;min-width:0;background:#fffdf7;border-right:2px solid #cbbfa4;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
+  font-size:clamp(13px,2vh,20px);font-weight:700;color:#7a6f58;
+}
+.tangent.vit:last-child{border-right:0;}
+.tangent.svart{
+  position:absolute;top:0;height:60%;width:8.2%;
+  background:#3a2b1c;color:#f7f2e6;border-radius:0 0 8px 8px;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;
+  font-size:clamp(11px,1.5vh,15px);font-weight:700;z-index:2;
+  box-shadow:0 3px 0 #1c140c;
+}
+.tangent.vald.vit{background:#e2c48d;}
+.tangent.vald.svart{background:#8a5a2b;}
+.tangent.ratt.vit{background:#bfe3c0;}
+.tangent.ratt.svart{background:#2f7d4a;}
+.tangent.puls{animation:puls 900ms ease-in-out infinite;}
+.tangent:active{filter:brightness(.94);}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(47,125,109,0)}50%{box-shadow:0 0 0 5px rgba(47,125,109,.55)}}
+
+/* svar */
+.svar{
+  margin:0;text-align:center;font-size:clamp(15px,1.9vh,21px);font-weight:700;
+  color:var(--mork);min-height:1.4em;
+}
+.svar.fel{color:var(--fel);}
+.svar.ratt{color:#1f7a3d;}
+
+/* ---------- knappar ---------- */
+.knapprad{flex:0 0 auto;display:flex;justify-content:center;gap:14px;}
+.knapp{
+  min-width:150px;min-height:56px;padding:10px 26px;border-radius:16px;
+  border:3px solid var(--mork);background:var(--accent);color:#fff;
+  font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 0 #5f3c1a;
+}
+.knapp.sekundar{background:var(--kort);color:var(--mork);box-shadow:0 3px 0 #d9cfb8;border-color:#cbbfa4;}
+.knapp:active{transform:translateY(2px);box-shadow:0 1px 0 #5f3c1a;}
+
+/* ---------- skärmar ---------- */
+.skarm{
+  position:fixed;inset:0;background:var(--papper);z-index:20;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.start-lada{
+  max-width:640px;max-height:100%;overflow:auto;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 12px;
+}
+.start-kott{width:clamp(84px,13vh,132px);height:auto;}
+.start-kott svg{width:100%;height:auto;display:block;}
+h1,h2{margin:0;font-size:clamp(28px,4.6vh,44px);color:var(--mork);}
+.underrubrik{margin:0;font-size:clamp(17px,2.3vh,22px);color:#5c5346;}
+.play{
+  min-width:190px;min-height:64px;padding:12px 30px;border-radius:18px;
+  border:3px solid var(--mork);background:var(--accent);color:#fff;
+  font-family:inherit;font-size:22px;font-weight:700;cursor:pointer;
+  box-shadow:0 3px 0 #5f3c1a;
+}
+.play:active{transform:translateY(2px);box-shadow:0 1px 0 #5f3c1a;}
+.slutstjarnor{font-size:26px;font-weight:700;color:#a97c12;margin:0;}
+.vuxen{margin-top:8px;text-align:left;font-size:16px;color:#4a4438;max-width:560px;}
+.vuxen summary{cursor:pointer;font-weight:700;color:var(--mork);min-height:44px;display:flex;align-items:center;}
+.vuxen p{line-height:1.45;margin:8px 0;}
+.vuxen .lgr22{border-left:4px solid var(--stjarna);padding-left:10px;font-style:italic;}
+.vuxen .version{font-size:14px;opacity:.7;}
+
+/* telefon: ackordet och knapparna får plats, klaviaturet blir kortare */
+@media (max-width:560px){
+  .hud-rad{padding-left:88px;gap:8px;}
+  .hud-niva{font-size:16px;}
+  .ackord{font-size:clamp(34px,8vh,52px);}
+  .klaviatur{border-width:2px;}
+  .tangent.vit{font-size:13px;padding-bottom:6px;}
+  .knapp{min-width:120px;min-height:52px;font-size:18px;padding:8px 18px;}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important;}
+  .knapp:active,.play:active{transform:none;}
+}
