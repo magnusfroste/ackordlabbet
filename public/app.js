@@ -134,7 +134,7 @@
 
   function ritaUppgift() {
     var u = uppgift();
-    S.valda = {}; S.fel = 0; S.klar = false;
+    S.valda = {}; S.fel = 0; S.klar = false; S.tips = false;
     $("ackord").textContent = u.symbol;
     $("ackordtyp").textContent = u.sagd;
     $("fragrad").textContent = D.FRAGA;
@@ -158,6 +158,8 @@
       delete S.valda[id];
       t.classList.remove("vald");
       t.setAttribute("aria-pressed", "false");
+      // after the hint, a chord tone that is let go turns green again
+      if (S.tips && uppgift().toner.indexOf(id) >= 0) t.classList.add("puls");
       return;
     }
     S.valda[id] = true;
@@ -195,7 +197,15 @@
       } else {
         visa(D.FEL[1], "fel");
         säg(D.FEL[1]);
-        event("hint");
+        if (!S.tips) event("hint");
+        S.tips = true;
+        // the hint: wrong keys are let go, the chord's keys still to press turn green
+        valdaLista().forEach(function (id) {
+          if (u.toner.indexOf(id) >= 0) return;
+          delete S.valda[id];
+          var w = tangent(id);
+          if (w) { w.classList.remove("vald"); w.setAttribute("aria-pressed", "false"); }
+        });
         u.toner.forEach(function (id) {
           var t = tangent(id);
           if (t && !S.valda[id]) t.classList.add("puls");
